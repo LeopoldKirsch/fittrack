@@ -1,6 +1,6 @@
 // Service worker: makes the app load instantly and work offline.
 // Bump VERSION on every deploy.
-const VERSION = 'fittrack-v1.2.0';
+const VERSION = 'fittrack-v1.2.1';
 const SHELL = [
   './',
   './index.html',
@@ -27,7 +27,8 @@ const SHELL = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  // cache: 'reload' bypasses the browser's HTTP cache, so a new version never precaches old files.
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -49,7 +50,7 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(
       caches.open(VERSION).then(async (cache) => {
         const cached = await cache.match(key, { ignoreSearch: true });
-        const network = fetch(req)
+        const network = fetch(req, { cache: 'no-cache' })
           .then((res) => {
             if (res.ok) cache.put(key, res.clone());
             return res;
