@@ -5,6 +5,7 @@ import * as training from './views/training.js';
 import * as nutrition from './views/nutrition.js';
 import * as body from './views/body.js';
 import * as settings from './views/settings.js';
+import * as chrono from './chrono.js';
 
 const ROUTES = {
   training: { render: training.render, tab: 'training' },
@@ -46,6 +47,7 @@ function render() {
   else window.scrollTo(0, y);
   lastRoute = key;
   paintSync(sync.getState());
+  chrono.update();
 }
 
 const isEditing = () => {

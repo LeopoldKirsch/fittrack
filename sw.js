@@ -1,6 +1,6 @@
 // Service worker: makes the app load instantly and work offline.
 // Bump VERSION on every deploy.
-const VERSION = 'fittrack-v1.1.0';
+const VERSION = 'fittrack-v1.2.0';
 const SHELL = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ const SHELL = [
   './manifest.webmanifest',
   './css/app.css',
   './js/app.js',
+  './js/chrono.js',
   './js/ui.js',
   './js/store.js',
   './js/sync.js',
